@@ -1,0 +1,363 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    word-break: keep-all;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.vidaloka-regular {
+    font-family: "Vidaloka", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/*****************header*****************/
+header {
+    width: 100%;
+    background-color: #EEF3FA;
+    /* background-color: #DDE1E6; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    /* position: fixed;
+    left: 0px;
+    top: 0px;
+    z-index: 999; */
+}
+
+header ul {
+    display: flex;
+
+
+}
+
+header li {
+    font-size: 20px;
+    font-weight: bold;
+    position: relative;
+    text-align: center;
+    line-height: 1.5;
+
+}
+
+/*line*/
+header li .line {
+    width: 0%;
+    height: 2px;
+    background-color: #1560A8;
+    transition: 0.5s;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+header li:hover {
+    color: #1560A8;
+
+}
+
+header a {
+    display: block;
+    padding: 20px;
+}
+
+h1 img {
+    width: 100px;
+    filter: brightness(0) saturate(100%) invert(25%) sepia(80%) saturate(1500%) hue-rotate(180deg);
+}
+
+/*****************visual*****************/
+#visual {
+    width: 100%;
+    height: 100vh;
+    background-color: #30343A;
+    color: #4184DE;
+    position: relative;
+    /* overflow-x: hidden; */
+}
+
+
+#visual h2 {
+    font-size: 300px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1.5;
+    font-family: "Vidaloka", serif;
+    font-weight: 400;
+    font-style: normal;
+
+
+}
+
+
+
+
+
+#visual h2:nth-of-type(1) {
+    margin-left: 50px;
+
+
+}
+
+#visual h2:nth-of-type(2) {
+    margin-left: 400px;
+
+}
+
+#visual span {
+    color: #70B5FF;
+}
+
+#visual p:nth-of-type(1) {
+    line-height: 2;
+    text-align: right;
+    position: absolute;
+    top: 50%;
+    right: 13%;
+
+
+}
+
+#visual p:nth-of-type(2) {
+    font-size: 35px;
+    color: #fff;
+    font-weight: bold;
+    position: absolute;
+    bottom: 18%;
+    left: 10%;
+
+
+}
+
+#visual p:nth-of-type(3) {
+    color: #fff;
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+}
+
+/*****************container*****************/
+#container {
+    width: 100%;
+}
+
+#container h3 {
+    font-family: "Vidaloka", serif;
+    font-weight: 400;
+    font-style: normal;
+
+}
+
+#container #wrap01 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+#container #wrap01 #con01,
+#container #wrap01 #con02 {
+    width: 100%;
+    height: 100vh;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+/*****************container con02*****************/
+#container #con01 {
+    width: 100%;
+    height: 100vh;
+    background-color: #EEF3FA;
+
+    z-index: 1;
+}
+
+#container #con01 h3 {
+    font-size: 100px;
+    text-align: center;
+    padding-top: 50px;
+}
+
+#container #con01 ul {
+    width: 60%;
+    margin: 50px auto;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#container #con01 li {
+    width: 100%;
+    height: 350px;
+    width: calc((100% - 20px)/2);
+    background-color: #DCE9F7;
+    border: 3px solid #222;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+#container #con01 li .basic {
+    display: flex;
+    gap: 20px;
+}
+
+#container #con01 .basic .left {
+    font-weight: bold;
+}
+
+#container #con01 li .date {
+    font-weight: bold;
+}
+
+#container #con01 li .Credentials {
+    font-weight: bold;
+}
+
+#container #con01 h4 {
+    font-size: 30px;
+    color: #1560A8;
+    width: 580px;
+    border-bottom: 1px solid #1560A8;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+
+
+}
+
+#container #con01 p {
+    font-size: 20px;
+    line-height: 2;
+}
+
+
+/*****************container con02*****************/
+#container #con02 {
+    width: 100%;
+    height: 100vh;
+    background-color: #E5E7EB;
+    z-index: 2;
+}
+
+#container #con02 h3 {
+    font-size: 100px;
+    text-align: center;
+    padding-top: 50px;
+}
+
+#container #con02 h4 {
+    font-size: 30px;
+    color: #1560A8;
+
+}
+
+#container #con02 ul {
+    width: 50%;
+    margin: 50px auto;
+    display: flex;
+    gap: 40px;
+
+}
+
+#container #con02 li {
+    width: 100%;
+}
+
+#container #con02 li:nth-of-type(1)>p:nth-of-type(1) {
+    width: 200px;
+    height: 50px;
+    line-height: 50px;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    margin: 0px auto;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+#container #con02 li:nth-of-type(1)>p:nth-of-type(2) {
+    margin: 20px 0px;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+#container #con02 li:nth-of-type(1)>p:nth-of-type(2),
+#container #con02 li:nth-of-type(1)>p:nth-of-type(3) {
+    text-align: center;
+}
+
+#container #con02 li:nth-of-type(2)>p:nth-of-type(1) {
+    width: 200px;
+    height: 50px;
+    line-height: 50px;
+    background-color: #1560A8;
+    color: #fff;
+    text-align: center;
+    margin: 0px auto;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+#container #con02 li:nth-of-type(2)>p:nth-of-type(2) {
+    margin: 20px 0px;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+#container #con02 li:nth-of-type(2)>p:nth-of-type(2),
+#container #con02 li:nth-of-type(2)>p:nth-of-type(3) {
+    text-align: center;
+}
+
+#container #con02 li .input,
+#container #con02 li .output {
+    width: 100%;
+    height: 400px;
+    background-color: #DCE9F7;
+    padding: 20px;
+    border: 3px solid #222;
+    border-radius: 20px;
+    margin-top: 50px;
+
+}
+
+#container #con02 li .keyword {
+    color: #1560A8;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#container #con02 li .input p,
+#container #con02 li .output p {
+    line-height: 2;
+}
+
+#container #con02 li .input p:nth-of-type(3) {
+    margin-top: 10px;
+}
+
+#container #con02 li .input p:nth-of-type(4) {
+    margin-bottom: 10px;
+}
+
+#container #con02 li .output p:nth-of-type(3) {
+    margin-top: 30px;
+}
+
+#container #con02 li .output p:nth-of-type(4) {
+    margin-bottom: 18px;
+}
