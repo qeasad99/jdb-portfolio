@@ -604,7 +604,7 @@ gsap.timeline({
 //         }
 //     }
 // }
-/* con09 */
+/*con09*/
 {
     const con09Cards = gsap.utils.toArray("#con09 .cardset > li");
     const total = con09Cards.length;
@@ -704,3 +704,84 @@ gsap.timeline({
         }
     }
 }
+
+/*con10*/
+/*con11*/
+
+gsap.timeline({
+    scrollTrigger: {
+        trigger: "#con11",
+        // markers: true,
+        scrub: 3,
+        start: "top 100%",
+        end: "top 10%",
+
+    },
+
+})
+    .fromTo("#con11 .my",
+        {
+            x: "-100%",
+            opacity: 0
+        }, {
+        x: "0%",
+        opacity: 1
+    }, 0
+    )
+    .fromTo("#con11 .work",
+        {
+            x: "100%",
+            opacity: 0
+        }, {
+        x: "0%",
+        opacity: 1
+    }, 0
+    )
+//body
+gsap.timeline({
+    scrollTrigger: {
+        trigger: "#con11 ul",
+        start: "30% 100%",
+        end: "top 0%",
+        scrub: 3,
+        // markers: true,
+
+    }
+})
+    .to("body", {
+        backgroundColor: "#000",
+        color: "#fff"
+    })
+    .to("#con11 .title", {
+        position: "fixed",
+        left: 0,
+        top: 0,
+
+    })
+/*title 글자 밖으로 나가게함*/
+gsap.timeline({
+    scrollTrigger: {
+        trigger: "#con11 ul",
+        // markers: true,
+        scrub: 3,
+        start: "60% 100%",
+        end: "90% 80%",
+    },
+})
+    .to("#con11 .my", {
+        x: "-100%", opacity: 0
+
+    }, 0)
+    .to("#con11 .work", {
+        x: "100%", opacity: 0
+    }, 0)
+/*footer*/
+gsap.timeline({
+    scrollTrigger: {
+        trigger: "footer",
+        start: "top top",
+        scrub: 2,//스크롤의 영향을 다시 받도록
+        pin: true, //고정
+    }
+
+})

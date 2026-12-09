@@ -298,6 +298,50 @@ h1 img {
     color: #374151;
 }
 
+/* SKILLS 카드(4번째 li) 내부 정렬 */
+#con01 li:nth-child(4) .basic {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    /* Markup~Tool 라벨과 아이콘 열 사이 간격 */
+}
+
+#con01 li:nth-child(4) .basic .left,
+#con01 li:nth-child(4) .basic .right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    /* 줄 간격을 좌우 동일하게 고정 */
+}
+
+#con01 li:nth-child(4) .basic .left p {
+    height: 32px;
+    /* 오른쪽 .skill 높이와 동일 */
+    display: flex;
+    align-items: center;
+    margin: 0;
+    min-width: 68px;
+    /* 라벨 너비 통일 */
+}
+
+#con01 li:nth-child(4) .basic .right .skill {
+    height: 32px;
+    /* 왼쪽 p와 세로 중앙 정렬 */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* 아이콘 사이 가로 간격 */
+}
+
+#con01 li:nth-child(4) .basic .right .skill img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    /* 이미지 비율 유지하며 정사각 박스 안에 중앙 배치 */
+    display: block;
+}
+
+
 /*****************container con02*****************/
 
 #container #con02 {
@@ -411,7 +455,7 @@ h1 img {
 
 #container #con02 li>p:nth-of-type(3) {
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.6;
     color: #374151;
 }
@@ -465,7 +509,7 @@ h1 img {
     display: inline-block;
     color: #1560A8;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.4;
 }
 
@@ -477,8 +521,8 @@ h1 img {
 
 #container #con02 li .input p+p,
 #container #con02 li .output p+p {
-    margin-top: 5px;
-    font-size: 16px;
+    margin-top: 7px;
+    font-size: 18px;
     color: #1F2937;
 }
 
@@ -599,13 +643,12 @@ h1 img {
 }
 
 #container #con04 ul {
-    width: min(1200px, 90%);
+    width: min(1200px, 100%);
     height: 400px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 80px;
-
+    gap: 100px;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -621,7 +664,7 @@ h1 img {
 }
 
 #container #con04 li p {
-    font-size: 16px;
+    font-size: 20px;
 }
 
 #container #con04 p {
@@ -654,11 +697,12 @@ h1 img {
 }
 
 #container #con04 h5 {
-    font-size: 35px;
+    font-size: 50px;
     font-weight: bold;
     font-style: italic;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
+
 
 #container #con04 .main {
     width: 90%;
@@ -1107,17 +1151,23 @@ h1 img {
 #con08 .tech ul {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
 
 }
 
 #con07 .tech ul li:nth-of-type(3),
-#con07 .tech ul li:nth-of-type(4) {
+#con07 .tech ul li:nth-of-type(5) {
     transform: scale(2);
 }
 
-#con08 .tech ul li:nth-of-type(3),
+#con07 .tech ul li:nth-of-type(4),
 #con08 .tech ul li:nth-of-type(4) {
+    transform: scale(1.5);
+    margin: 0px 5px;
+}
+
+#con08 .tech ul li:nth-of-type(3),
+#con08 .tech ul li:nth-of-type(5) {
     transform: scale(2);
 }
 
@@ -1176,7 +1226,6 @@ h1 img {
     margin-bottom: 30px;
 
 }
-
 
 
 #container #con08 .mockup {
@@ -1284,7 +1333,7 @@ h1 img {
 #container #con09 h3 {
     font-size: 80px;
     text-align: center;
-    padding-top: 30px;
+    padding-top: 20px;
 }
 
 #container #con09 .cardset {
@@ -1402,6 +1451,17 @@ h1 img {
 
 
 /*****************container con10*****************/
+#container #con10 {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(125deg,
+            #0E1218 0%,
+            #172029 45%,
+            #22303F 100%);
+
+    color: #FFFFFF;
+}
+
 #container #con10 h3 {
     font-size: 80px;
     text-align: center;
@@ -1409,10 +1469,210 @@ h1 img {
 }
 
 /*****************container con11*****************/
+#container #con11 {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(125deg,
+            #07080A 0%,
+            #101216 50%,
+            #181B20 100%);
+
+    color: #FFFFFF;
+}
+
 #container #con11 h3 {
     font-size: 80px;
     text-align: center;
     padding-top: 50px;
 }
 
+#con11 .title {
+    width: 100%;
+    font-size: 140px;
+    text-align: center;
+
+
+}
+
+#con11 .work {
+    font-style: italic;
+    font-size: 160px;
+
+}
+
+/*con02 ul*/
+#con11 ul {
+    width: 60%;
+    /* border: 1px solid red; */
+    margin: 0px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+}
+
+#con11 li {
+    width: 40%;
+    margin-top: 300px;
+    background-color:
+        #8FB4E3;
+
+}
+
+/*li의 짝수번째 자리*/
+#con11 li:nth-child(2n) {
+    margin-top: 100px;
+}
+
+#con11 img {
+    width: 100%;
+    height: 700px;
+    object-fit: cover;
+    display: block;
+}
+
+/*textBox*/
+#con11 h4 {
+    font-size: 16px;
+    font-weight: nomal;
+    margin: 20px 0px 5px;
+}
+
+#con11 .info {
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+}
+
+
 /*****************footer*****************/
+footer {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(180deg,
+            #262A32 0%,
+            /* 위쪽: 부드러운 차콜 그레이 */
+            #1B1E24 55%,
+            /* 중간: 차분한 미드-다크 차콜 */
+            #12151A 100%
+            /* 아래쪽: 완전한 블랙 대신 짙은 차콜로 마무리 */
+        );
+}
+
+.dot-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+}
+
+.dot-item::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #7CC4FA;
+    /* 동그라미 색상 */
+    flex-shrink: 0;
+}
+
+footer .scroll {
+
+    width: 100%;
+    overflow: hidden;
+    background-color: #1560A8;
+    padding: 16px 0;
+
+}
+
+footer .scroll .strength {
+    display: flex;
+    align-items: center;
+    /* width: 2600px; */
+    width: max-content;
+    /* background-color: #141820; */
+    background-color: #1560A8;
+    /* border-top: 1px solid #242B38;
+    border-bottom: 1px solid #242B38; */
+    color: #fff;
+    position: relative;
+    will-change: transform;
+    animation: move 20s infinite linear;
+
+}
+
+footer .strength li {
+    font-size: 2rem;
+    width: auto;
+    text-align: center;
+    white-space: nowrap;
+    /* 줄바꿈 방지 */
+    padding-right: 48px;
+}
+
+@keyframes move {
+    0% {
+        transform: translateX(0);
+
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* 마우스 올리면 일시정지 */
+footer .scroll:hover .strength {
+    animation-play-state: paused;
+}
+
+footer h3 {
+
+    font-size: 200px;
+    padding-top: 200px;
+}
+
+footer h3 span {
+    color: #1560A8;
+}
+
+footer .txt,
+footer .txt02 {
+    text-align: center;
+}
+
+footer .txt02 {
+    margin: 50px 0px;
+}
+
+footer .txt p {
+    font-size: 30px;
+    color: #8B95A1;
+}
+
+footer .txt02 p:nth-of-type(1) {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 10px;
+
+}
+
+footer .txt02 p:nth-of-type(2) {
+    font-size: 25px;
+    color: #8B95A1;
+}
+
+footer .info {
+    display: flex;
+    gap: 30px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+footer .info span {
+    color: #1560A8;
+}
