@@ -16,6 +16,7 @@ window.addEventListener("scroll", function () {
         header.classList.remove("scrolled");
     }
 });
+
 /*visual*/
 gsap.timeline({
     scrollTrigger: {
@@ -407,32 +408,63 @@ wrap03Tl
     );
 /*container*/
 /*con07+con08 wrap04*/
-gsap.timeline({
+/* con07 + con08 wrap04 */
+
+/* wrap04 메인 타임라인 */
+const wrap04Tl = gsap.timeline({
     scrollTrigger: {
         trigger: "#wrap04",
         start: "top top",
         end: "+=3000",
         scrub: 2,
-        pin: true, //고정
-        // markers: true,
+        pin: true,
     }
-
 })
 
+    // Project 1 제목
     .fromTo("#con07 h3",
-        { y: -100, opacity: 0, scale: 1.2, },
+        { y: -100, opacity: 0, scale: 1.2 },
         { y: 80, opacity: 1, scale: 1, duration: 1 }
-
     )
-    /* con08 옆에서 들어오기 */
+
+    // Project 2 등장
     .fromTo("#con08",
         { x: "100%", opacity: 0 },
         { x: "0%", opacity: 1, duration: 2 }
     )
+
+    // Project 2 제목
     .fromTo("#con08 h3",
         { y: -100, opacity: 0, scale: 1.2 },
         { y: 80, opacity: 1, scale: 1, duration: 1 }
-    )
+    );
+
+
+// Project 1 이미지
+gsap.to(".folio", {
+    backgroundPositionY: "100%",
+    duration: 10,
+    ease: "none",
+    scrollTrigger: {
+        trigger: "#wrap04",
+        start: "top top",
+        toggleActions: "play none none reverse"
+    }
+});
+
+// Project 2 이미지
+gsap.to(".folio02", {
+    backgroundPositionY: "100%",
+    duration: 10,
+    ease: "none",
+    scrollTrigger: {
+        trigger: "#wrap04",
+        start: "top top",
+        end: "+=3000",
+        toggleActions: "play none none reverse"
+    }
+});
+
 /* con09 */
 /* con09 */
 // {

@@ -249,7 +249,7 @@ h1 img {
 
 #container #con01 li {
 
-    height: 350px;
+    height: 330px;
     width: calc((100% - 20px)/2);
     background-color: #DCE9F7;
 
@@ -448,14 +448,14 @@ h1 img {
 #container #con02 li>p:nth-of-type(2) {
     margin: 16px 0 8px;
     font-weight: bold;
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1.3;
     text-align: center;
 }
 
 #container #con02 li>p:nth-of-type(3) {
     text-align: center;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.6;
     color: #374151;
 }
@@ -465,7 +465,7 @@ h1 img {
 #container #con02 li .output {
     position: relative;
     width: 100%;
-    min-height: 400px;
+    min-height: 360px;
     height: auto;
     background-color: #DCE9F7;
     padding: 24px 26px 24px 34px;
@@ -509,7 +509,7 @@ h1 img {
     display: inline-block;
     color: #1560A8;
     font-weight: bold;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.4;
 }
 
@@ -522,7 +522,7 @@ h1 img {
 #container #con02 li .input p+p,
 #container #con02 li .output p+p {
     margin-top: 7px;
-    font-size: 18px;
+    font-size: 16px;
     color: #1F2937;
 }
 
@@ -573,7 +573,7 @@ h1 img {
 /***************container con03 logo**************/
 #con03 .logo {
     width: 500px;
-    height: 400px;
+    height: 360px;
     margin: 150px auto 50px;
 
 }
@@ -664,7 +664,7 @@ h1 img {
 }
 
 #container #con04 li p {
-    font-size: 20px;
+    font-size: 18px;
 }
 
 #container #con04 p {
@@ -713,6 +713,7 @@ h1 img {
     top: 50%;
     left: 50%;
 }
+
 
 /*****************container wrap03*****************/
 /*****************container con05*****************/
@@ -982,33 +983,35 @@ h1 img {
     position: absolute;
     top: 0;
     left: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 
 
 /*****************container con07*****************/
 #container #wrap04 #con07 {
-    width: 100%;
-    height: 100vh;
-    /* background-color: #EEF3FA; */
     background: #E5E7EB;
-
     z-index: 1;
+
 }
 
 #container #con07 h3 {
+    width: 100%;
+    flex-shrink: 0;
     font-size: 80px;
     text-align: center;
-    padding-top: 80px;
+    padding: 60px 0 20px;
 }
 
 #container #con07 .clone01 {
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     display: flex;
-    gap: 150px;
     justify-content: center;
     align-items: center;
+    gap: 50px;
 }
 
 #container #con07 .clone01 p {
@@ -1126,7 +1129,9 @@ h1 img {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    flex-shrink: 0;
 }
+
 
 #container #wrap04 #con07 .button,
 #container #wrap04 #con08 .button {
@@ -1185,30 +1190,75 @@ h1 img {
     margin: 0;
 }
 
+.mockupbox {
+    width: 48vw;
+    max-width: 700px;
+    flex-shrink: 0;
+    position: relative;
+    margin: 0;
+
+}
+
+.mockupbox>img {
+
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.mockupbox .folio,
+.mockupbox .folio02 {
+    width: 93%;
+    height: 67%;
+    position: absolute;
+    left: 3%;
+    top: 5%;
+    background-size: 100% auto;
+    z-index: 1;
+    background-repeat: no-repeat;
+    background-position: 50% 0%;
+    transition: none;
+}
+
+.mockupbox .folio {
+    background-image: url(img/clone1.png);
+}
+
+.mockupbox .folio02 {
+    background-image: url(img/clone2.png);
+}
+
+
+
+
+
 /*****************container con08*****************/
 #container #wrap04 #con08 {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
 
-    background-color: #EEF3FA;
+
+    background: #EEF3FA;
     z-index: 2;
-    padding-bottom: 60px;
+
 }
 
 #container #con08 h3 {
+    width: 100%;
+    flex-shrink: 0;
     font-size: 80px;
     text-align: center;
-    padding-top: 80px;
+    padding: 60px 0 20px;
 }
 
 #container #con08 .clone02 {
     width: 100%;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     display: flex;
-    gap: 150px;
     justify-content: center;
     align-items: center;
+    gap: 50px;
 }
 
 #container #con08 .clone02 p {
@@ -1375,7 +1425,7 @@ h1 img {
 
 }
 
-.con09 .cardimg img {
+.con09 .cardimg video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1390,7 +1440,7 @@ h1 img {
 }
 
 .con09 .cardtxt span {
-    font-size: 12px;
+    font-size: 16px;
     font-weight: bold;
     opacity: 0.85;
     margin-bottom: 8px;
@@ -1477,7 +1527,7 @@ h1 img {
             #101216 50%,
             #181B20 100%);
 
-    color: #FFFFFF;
+
 }
 
 #container #con11 h3 {
@@ -1516,7 +1566,7 @@ h1 img {
     width: 40%;
     margin-top: 300px;
     background-color:
-        #8FB4E3;
+        #252B34;
 
 }
 
@@ -1535,16 +1585,27 @@ h1 img {
 /*textBox*/
 #con11 h4 {
     font-size: 16px;
-    font-weight: nomal;
-    margin: 20px 0px 5px;
+    color: #8FB4E3;
+    padding: 20px;
 }
 
 #con11 .info {
     display: flex;
     justify-content: space-between;
-    color: #999;
+    align-items: center;
+    font-weight: bold;
+    padding: 20px;
 }
 
+#con11 .info p:nth-of-type(1) {
+    font-size: 20px;
+    color: #E8EDF4;
+}
+
+#con11 .info p:nth-of-type(2) {
+
+    color: #B5C0CE;
+}
 
 /*****************footer*****************/
 footer {
