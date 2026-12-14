@@ -67,109 +67,267 @@ gsap.timeline({
 
 /*container*/
 /*con01+con02 wrap01*/
-if (typeof VanillaTilt !== "undefined") {
-    VanillaTilt.init(document.querySelectorAll("#con01 .profile-tilt"), {
-        max: 9,            // 최대 기울기 각도 (8~10 추천)
-        speed: 400,        // 반응 속도
-        scale: 1.02,       // 호버 시 살짝 확대
-        glare: true,       // 은은한 빛 반사 효과
-        "max-glare": 0.15  // 빛 반사 강도
-    });
-}
 
+/* container */
+/* con01 + con02 wrap01 */
 
-gsap.timeline({
-    scrollTrigger: {
-        trigger: "#wrap01",
-        start: "top top",
-        end: "+=3000",
-        scrub: 2,
-        pin: true, //고정
-        // markers: true,
+gsap.registerPlugin(ScrollTrigger);
+
+const mm = gsap.matchMedia();
+
+/* PC 버전 */
+mm.add("(min-width: 769px)", () => {
+
+    // VanillaTilt
+    if (typeof VanillaTilt !== "undefined") {
+        VanillaTilt.init(
+            document.querySelectorAll("#con01 .profile-tilt"),
+            {
+                max: 9,
+                speed: 400,
+                scale: 1.02,
+                glare: true,
+                "max-glare": 0.15
+            }
+        );
     }
 
-})
-
-    .fromTo("#con01 h3",
-        { y: -100, opacity: 0, scale: 1.2, },
-        { y: 80, opacity: 1, scale: 1, duration: 1 }
-
-    )
-    // .fromTo("#con01 li:nth-of-type(1)",
-    //   { x: -100, opacity: 0, scale: 1.2, },
-    //   { x: 0, opacity: 1, scale: 1, duration: 1 }
-
-    // )
-    // .fromTo("#con01 li:nth-of-type(2)",
-    //   { x: -100, opacity: 0, scale: 1.2, },
-    //   { x: 0, opacity: 1, scale: 1, duration: 1 }
-
-    // )
-    // .fromTo("#con01 li:nth-of-type(3)",
-    //   { x: -100, opacity: 0, scale: 1.2, },
-    //   { x: 0, opacity: 1, scale: 1, duration: 1 }
-
-    // )
-    // .fromTo("#con01 li:nth-of-type(4)",
-    //   { x: -100, opacity: 0, scale: 1.2, },
-    //   { x: 0, opacity: 1, scale: 1, duration: 1 }
-
-    // )
-    .fromTo("#con01 li",
-        { x: -60, opacity: 0, scale: 1.05 },
-        {
-            x: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.8,
-            stagger: 0.15
+    // 기존 PC Pin 애니메이션
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#wrap01",
+            start: "top top",
+            end: "+=3000",
+            scrub: 2,
+            pin: true
         }
-    )
-    /* con02 올라오기 */
-    .fromTo("#con02",
-        { x: "100%", opacity: 0 },
-        { x: "0%", opacity: 1, duration: 2 }
-    )
-    .fromTo("#con02 h3",
+    });
+
+    tl.fromTo("#con01 h3",
         { y: -100, opacity: 0, scale: 1.2 },
         { y: 80, opacity: 1, scale: 1, duration: 1 }
     )
-    .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(1)",
-        { y: -50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1 }
-    )
-    .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(2)",
-        { y: -50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1 }
-    )
-    .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(3)",
-        { y: -50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1 }
-    )
-    .fromTo("#con02 .input",
-        { y: -40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2 }
-    )
-    .fromTo("#con02 .flow-arrow",
-        { opacity: 0, scale: 0.85 },
-        { opacity: 1, scale: 1, duration: 0.8 }
-    )
-    .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(1)",
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 }
-    )
-    .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(2)",
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 }
-    )
-    .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(3)",
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 }
-    )
-    .fromTo("#con02 .output",
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2 }
-    );
+
+        .fromTo("#con01 li",
+            { x: -60, opacity: 0, scale: 1.05 },
+            {
+                x: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 0.8,
+                stagger: 0.15
+            }
+        )
+
+        .fromTo("#con02",
+            { x: "100%", opacity: 0 },
+            { x: "0%", opacity: 1, duration: 2 }
+        )
+
+        .fromTo("#con02 h3",
+            { y: -100, opacity: 0, scale: 1.2 },
+            { y: 80, opacity: 1, scale: 1, duration: 1 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(1)",
+            { y: -50, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(2)",
+            { y: -50, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(3)",
+            { y: -50, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1 }
+        )
+
+        .fromTo("#con02 .input",
+            { y: -40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.2 }
+        )
+
+        .fromTo("#con02 .flow-arrow",
+            { opacity: 0, scale: 0.85 },
+            { opacity: 1, scale: 1, duration: 0.8 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(1)",
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(2)",
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 }
+        )
+
+        .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(3)",
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 }
+        )
+
+        .fromTo("#con02 .output",
+            { y: 50, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1.2 }
+        );
+
+    // PC에서만 실행
+});
+
+
+// 모바일 버전
+mm.add("(max-width: 768px)", () => {
+
+    // con01 제목
+    gsap.from("#con01 h3", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+            trigger: "#con01 h3",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // con01 프로필 카드
+    gsap.from("#con01 li", {
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.15,
+        scrollTrigger: {
+            trigger: "#con01 ul",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // con02 제목
+    gsap.from("#con02 h3", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+            trigger: "#con02 h3",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // INPUT 카드
+    gsap.from("#con02 li:nth-child(1)", {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+            trigger: "#con02 li:nth-child(1)",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // OUTPUT 카드
+    gsap.from("#con02 li:nth-child(2)", {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        scrollTrigger: {
+            trigger: "#con02 li:nth-child(2)",
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+});
+
+// if (typeof VanillaTilt !== "undefined") {
+//     VanillaTilt.init(document.querySelectorAll("#con01 .profile-tilt"), {
+//         max: 9,            // 최대 기울기 각도 (8~10 추천)
+//         speed: 400,        // 반응 속도
+//         scale: 1.02,       // 호버 시 살짝 확대
+//         glare: true,       // 은은한 빛 반사 효과
+//         "max-glare": 0.15  // 빛 반사 강도
+//     });
+// }
+
+
+// gsap.timeline({
+//     scrollTrigger: {
+//         trigger: "#wrap01",
+//         start: "top top",
+//         end: "+=3000",
+//         scrub: 2,
+//         pin: true, //고정
+//         // markers: true,
+//     }
+
+// })
+
+//     .fromTo("#con01 h3",
+//         { y: -100, opacity: 0, scale: 1.2, },
+//         { y: 80, opacity: 1, scale: 1, duration: 1 }
+
+//     )
+
+//     .fromTo("#con01 li",
+//         { x: -60, opacity: 0, scale: 1.05 },
+//         {
+//             x: 0,
+//             opacity: 1,
+//             scale: 1,
+//             duration: 0.8,
+//             stagger: 0.15
+//         }
+//     )
+//     /* con02 올라오기 */
+//     .fromTo("#con02",
+//         { x: "100%", opacity: 0 },
+//         { x: "0%", opacity: 1, duration: 2 }
+//     )
+//     .fromTo("#con02 h3",
+//         { y: -100, opacity: 0, scale: 1.2 },
+//         { y: 80, opacity: 1, scale: 1, duration: 1 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(1)",
+//         { y: -50, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 1 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(2)",
+//         { y: -50, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 1 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(1)>p:nth-of-type(3)",
+//         { y: -50, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 1 }
+//     )
+//     .fromTo("#con02 .input",
+//         { y: -40, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 1.2 }
+//     )
+//     .fromTo("#con02 .flow-arrow",
+//         { opacity: 0, scale: 0.85 },
+//         { opacity: 1, scale: 1, duration: 0.8 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(1)",
+//         { y: 40, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 0.8 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(2)",
+//         { y: 40, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 0.8 }
+//     )
+//     .fromTo("#con02 li:nth-of-type(2)>p:nth-of-type(3)",
+//         { y: 40, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 0.8 }
+//     )
+//     .fromTo("#con02 .output",
+//         { y: 50, opacity: 0 },
+//         { y: 0, opacity: 1, duration: 1.2 }
+//     );
 /*container*/
 /*con03+con04 wrap02*/
 /* con03 로고 효과 */
@@ -465,177 +623,7 @@ gsap.to(".folio02", {
     }
 });
 
-/* con09 */
-/* con09 */
-// {
-//     const con09Cards = gsap.utils.toArray("#con09 .cardset > li");
-//     const con09Total = con09Cards.length;
 
-//     con09Cards.forEach((card, i) => {
-//         if (i === 0) {
-//             card.classList.add("active");
-//             gsap.set(card, {
-//                 x: 0,
-//                 y: 0,
-//                 rotation: 0,
-//                 scale: 1,
-//                 zIndex: con09Total + 1,
-//                 opacity: 1
-//             });
-//         } else {
-//             card.classList.remove("active");
-//             gsap.set(card, {
-//                 x: 200 + (i - 1) * 35,
-//                 y: 260 + (i - 1) * 45,
-//                 rotation: 8 + (i - 1) * 2,
-//                 scale: 0.92,
-//                 zIndex: con09Total - i,
-//                 opacity: i === 1 ? 0.9 : 0
-//             });
-//         }
-//     });
-
-//     const con09Tl = gsap.timeline({
-//         scrollTrigger: {
-//             trigger: "#con09",
-//             start: "top top",
-//             end: `+=${(con09Total - 1) * 900}`,
-//             pin: true,
-//             scrub: 0.8,
-//             onUpdate: (self) => {
-//                 const activeIndex = Math.round(self.progress * (con09Total - 1));
-//                 con09Cards.forEach((card, i) => {
-//                     card.classList.toggle("active", i === activeIndex);
-//                 });
-//             }
-//         }
-//     });
-
-//     for (let i = 0; i < con09Total - 1; i++) {
-//         const current = con09Cards[i];
-//         const next = con09Cards[i + 1];
-//         const afterNext = con09Cards[i + 2];
-
-//         con09Tl
-//             .to(current, {
-//                 x: -220,
-//                 y: -240,
-//                 rotation: -8,
-//                 scale: 0.9,
-//                 opacity: 0,
-//                 zIndex: 1,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i)
-//             .to(next, {
-//                 x: 0,
-//                 y: 0,
-//                 rotation: 0,
-//                 scale: 1,
-//                 opacity: 1,
-//                 zIndex: con09Total + 2,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i);
-
-//         if (afterNext) {
-//             con09Tl.to(afterNext, {
-//                 x: 200,
-//                 y: 260,
-//                 rotation: 8,
-//                 opacity: 0.9,
-//                 zIndex: con09Total,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i);
-//         }
-//     }
-// }
-/* con09 */
-// {
-//     const con09Cards = gsap.utils.toArray("#con09 .cardset > li");
-//     const total = con09Cards.length;
-
-//     con09Cards.forEach((card, i) => {
-//         if (i === 0) {
-//             card.classList.add("active");
-//             gsap.set(card, {
-//                 x: 0,
-//                 y: 0,
-//                 rotation: 0,
-//                 scale: 1,
-//                 zIndex: total + 1,
-//                 opacity: 1
-//             });
-//         } else {
-//             card.classList.remove("active");
-//             gsap.set(card, {
-//                 x: 240 + (i - 1) * 40,
-//                 y: 220 + (i - 1) * 40,
-//                 rotation: 8 + (i - 1) * 2,
-//                 scale: 0.92,
-//                 zIndex: total - i,
-//                 opacity: i === 1 ? 0.92 : 0
-//             });
-//         }
-//     });
-
-//     const con09Tl = gsap.timeline({
-//         scrollTrigger: {
-//             trigger: "#con09",
-//             start: "top top",
-//             end: `+=${(total - 1) * 900}`,
-//             pin: true,
-//             scrub: 0.8,
-//             onUpdate: (self) => {
-//                 const activeIndex = Math.round(self.progress * (total - 1));
-//                 con09Cards.forEach((card, i) => {
-//                     card.classList.toggle("active", i === activeIndex);
-//                 });
-//             }
-//         }
-//     });
-
-//     for (let i = 0; i < total - 1; i++) {
-//         const current = con09Cards[i];
-//         const next = con09Cards[i + 1];
-//         const afterNext = con09Cards[i + 2];
-
-//         con09Tl
-//             .to(current, {
-//                 x: -240,
-//                 y: -220,
-//                 rotation: -8,
-//                 scale: 0.9,
-//                 opacity: 0,
-//                 zIndex: 1,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i)
-//             .to(next, {
-//                 x: 0,
-//                 y: 0,
-//                 rotation: 0,
-//                 scale: 1,
-//                 opacity: 1,
-//                 zIndex: total + 2,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i);
-
-//         if (afterNext) {
-//             con09Tl.to(afterNext, {
-//                 x: 240,
-//                 y: 220,
-//                 rotation: 8,
-//                 opacity: 0.92,
-//                 zIndex: total,
-//                 duration: 1,
-//                 ease: "power2.inOut"
-//             }, i);
-//         }
-//     }
-// }
 /*con09*/
 {
     const con09Cards = gsap.utils.toArray("#con09 .cardset > li");
@@ -738,19 +726,57 @@ gsap.to(".folio02", {
 }
 
 /*con10*/
+
+gsap.timeline({
+    scrollTrigger: {
+        trigger: "#con10",
+        scrub: 1,
+        start: "top top",
+        end: "+=1000",
+
+        // markers: true,
+    },
+})
+    .fromTo("#con10 h3",
+        {
+            y: -100,
+            opacity: 0,
+            scale: 1.2,
+        },
+        {
+            y: 80,
+            opacity: 1,
+            scale: 1,
+            duration: 0.2
+        }
+    );
 /*con11*/
+
 
 gsap.timeline({
     scrollTrigger: {
         trigger: "#con11",
+        scrub: 1,
+        start: "top top",
+        end: "+=1000",
+
         // markers: true,
-        scrub: 3,
-        start: "top 100%",
-        end: "top 10%",
-
     },
-
 })
+    .fromTo("#con11 h3",
+        {
+            y: -100,
+            opacity: 0,
+            scale: 1.2,
+        },
+        {
+            y: 80,
+            opacity: 1,
+            scale: 1,
+            duration: 0.2
+        }
+    )
+
     .fromTo("#con11 .my",
         {
             x: "-100%",
@@ -808,12 +834,42 @@ gsap.timeline({
         x: "100%", opacity: 0
     }, 0)
 /*footer*/
-gsap.timeline({
+
+
+const footerTl = gsap.timeline({
     scrollTrigger: {
         trigger: "footer",
-        start: "top top",
-        scrub: 2,//스크롤의 영향을 다시 받도록
-        pin: true, //고정
+        start: "top 85%",
+        end: "bottom 100%",
+        scrub: 1,
+        // markers: true,
     }
+});
 
-})
+footerTl
+    .from("footer .txt h3", {
+        y: -60,
+        opacity: 0,
+        duration: 1
+    })
+    .from("footer .txt p", {
+        y: 20,
+        opacity: 0,
+        duration: 0.5
+    })
+    .from("footer .txt02 p:first-child", {
+        y: 30,
+        opacity: 0,
+        duration: 0.6
+    })
+    .from("footer .txt02 p:last-child", {
+        y: 30,
+        opacity: 0,
+        duration: 0.6
+    })
+    .from("footer .info p", {
+        x: -30,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 0.5
+    });
