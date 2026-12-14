@@ -341,6 +341,9 @@ h1 img {
     display: block;
 }
 
+#con01 .swiper {
+    transform: scale(0.8);
+}
 
 /*****************container con02*****************/
 
@@ -348,7 +351,12 @@ h1 img {
     position: relative;
     width: 100%;
     min-height: 100vh;
-    background-color: #E5E7EB;
+    /* background-color: #E5E7EB; */
+    background: linear-gradient(135deg,
+            #EEF2F5 0%,
+            #D5E0E9 55%,
+            #E7EDF2 100%);
+
     z-index: 2;
     padding-bottom: 60px;
 }
@@ -814,8 +822,61 @@ h1 img {
             #22303F 100%);
 }
 
-#container #con06 {
-    font-size: 35px;
+#container #con06 h3 {
+    font-size: 60px;
+}
+
+#container #con06 p:nth-of-type(1) {
+    font-size: 38px;
+    margin-top: 20px;
+}
+
+#container #con06 p:nth-of-type(3) {
+
+    margin-top: 10px;
+}
+
+#container #con06 p {
+    font-size: 20px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#container #con06 .icon {
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+#container #con06 .icon p {
+    font-size: 22px;
+
+}
+
+.icon ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon ul li:nth-of-type(1),
+.icon ul li:nth-of-type(2) {
+    transform: scale(0.8);
+}
+
+#container #con06 .swiper {
+    transform: scale(0.7);
+}
+
+
+#container #con06 .icon img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
 }
 
 #con06 .flow-line {
@@ -848,9 +909,9 @@ h1 img {
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 80px;
     height: 100%;
-    padding: 0 28vw;
+    padding: 0 25vw;
     margin: 0;
     list-style: none;
     will-change: transform;
@@ -861,30 +922,54 @@ h1 img {
     position: relative;
     z-index: 3;
     flex: 0 0 auto;
-    width: clamp(280px, 32vw, 460px);
+    width: clamp(400px, 40vw, 550px);
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     color: #fff;
-    will-change: transform;
 }
 
-#con06 .project-list>li>div:not(.button) {
-    margin-top: 12px;
-    aspect-ratio: 16 / 10;
-    border-radius: 16px;
-    background-color: #eee;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+
+#con06 .project-preview {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto 0;
 }
+
+#con06 .preview-screen {
+    width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    overflow: visible;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#con06 .preview-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* object-fit: initial; */
+    transition: transform 0.7s ease;
+}
+
+#con06 .project-preview:hover img {
+    transform: scale(1.02);
+}
+
 
 #con06 .button {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    margin-top: 14px;
-    padding: 0;
+    gap: 14px;
+    margin-top: 22px;
+
     list-style: none;
 }
 
@@ -893,12 +978,12 @@ h1 img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 18px;
+    padding: 10px 30px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.03em;
-    text-decoration: none;
+
     color: rgba(240, 245, 250, 0.92);
     transition:
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -991,7 +1076,11 @@ h1 img {
 
 /*****************container con07*****************/
 #container #wrap04 #con07 {
-    background: #E5E7EB;
+    /* background: #E5E7EB; */
+    background: linear-gradient(135deg,
+            #EEF2F5 0%,
+            #D5E0E9 55%,
+            #E7EDF2 100%);
     z-index: 1;
 
 }
@@ -1062,17 +1151,7 @@ h1 img {
     will-change: transform, box-shadow;
 }
 
-/* 검정 버튼: 딥 블랙 / 다크 메탈 톤 */
-#con07 .button .greybtn a {
-    background: linear-gradient(180deg,
-            #3A3D42 0%,
-            #1C1F24 50%,
-            #090B0E 100%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 4px 10px rgba(0, 0, 0, 0.45);
-}
+
 
 /* 파란 버튼: 딥 사파이어 / 미드나잇 블루 톤 */
 #con07 .button .bluebtn a {
@@ -1087,19 +1166,7 @@ h1 img {
         0 4px 12px rgba(5, 12, 22, 0.42);
 }
 
-/* 검정 버튼 호버: 밝은 차콜 블랙 */
-#con07 .button .greybtn a:hover {
-    transform: translateY(-1px);
-    color: #fff;
-    background: linear-gradient(180deg,
-            #50545B 0%,
-            #292D33 50%,
-            #111418 100%);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 6px 14px rgba(0, 0, 0, 0.5);
-}
+
 
 #con07 .button .bluebtn a:hover {
     transform: translateY(-1px);
@@ -1135,10 +1202,7 @@ h1 img {
 
 #container #wrap04 #con07 .button,
 #container #wrap04 #con08 .button {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 30px;
+    padding-left: 80px;
     margin: 14px 0 0 0;
 
     width: 100%;
@@ -1295,7 +1359,7 @@ h1 img {
     font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.03em;
-    text-decoration: none;
+
     color: rgba(240, 245, 250, 0.92);
     transition:
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1306,17 +1370,7 @@ h1 img {
     will-change: transform, box-shadow;
 }
 
-/* 검정 버튼: 딥 블랙 / 다크 메탈 톤 */
-#con08 .button .greybtn a {
-    background: linear-gradient(180deg,
-            #3A3D42 0%,
-            #1C1F24 50%,
-            #090B0E 100%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 4px 10px rgba(0, 0, 0, 0.45);
-}
+
 
 /* 파란 버튼: 딥 사파이어 / 미드나잇 블루 톤 */
 #con08 .button .bluebtn a {
@@ -1331,19 +1385,7 @@ h1 img {
         0 4px 12px rgba(5, 12, 22, 0.42);
 }
 
-/* 검정 버튼 호버: 밝은 차콜 블랙 */
-#con08 .button .greybtn a:hover {
-    transform: translateY(-1px);
-    color: #fff;
-    background: linear-gradient(180deg,
-            #50545B 0%,
-            #292D33 50%,
-            #111418 100%);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 6px 14px rgba(0, 0, 0, 0.5);
-}
+
 
 #con08 .button .bluebtn a:hover {
     transform: translateY(-1px);
@@ -1371,7 +1413,8 @@ h1 img {
     min-height: 100vh;
     overflow-x: clip;
     position: relative;
-    background-color: #f4f6f9;
+    /* background-color: #f4f6f9; */
+
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1522,10 +1565,15 @@ h1 img {
 #container #con11 {
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(125deg,
-            #07080A 0%,
-            #101216 50%,
-            #181B20 100%);
+    /* background: linear-gradient(125deg,
+      #07080A 0%,
+      #101216 50%,
+      #181B20 100%); */
+
+    background: linear-gradient(135deg,
+            #000000 0%,
+            #101827 60%,
+            #1B3048 100%);
 
 
 }
@@ -1563,7 +1611,7 @@ h1 img {
 }
 
 #con11 li {
-    width: 40%;
+    width: 45%;
     margin-top: 300px;
     background-color:
         #252B34;
@@ -1691,7 +1739,7 @@ footer .scroll:hover .strength {
 
 footer h3 {
 
-    font-size: 200px;
+    font-size: 160px;
     padding-top: 200px;
 }
 
@@ -1714,7 +1762,7 @@ footer .txt p {
 }
 
 footer .txt02 p:nth-of-type(1) {
-    font-size: 50px;
+    font-size: 35px;
     font-weight: bold;
     margin-bottom: 10px;
 
