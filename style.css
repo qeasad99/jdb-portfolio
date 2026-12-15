@@ -42,7 +42,7 @@ body {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 5px 40px;
+        padding: 20px 25px;
         position: fixed;
         left: 0px;
         top: 0px;
@@ -58,42 +58,102 @@ body {
         backdrop-filter: blur(10px);
     }
 
-    header ul {
-        display: flex;
+    header .pc_menu {
+        display: none;
     }
 
-    header li {
-        font-size: 16px;
-        font-weight: bold;
+    header .menu_btn {
+        width: 35px;
+        height: 45px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
         position: relative;
+        z-index: 1001;
+    }
+
+
+    header .menu_btn a {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 32px;
+        color: #fff;
+        line-height: 1;
+
+    }
+
+
+    .mobile .menu_btn i {
+        font-size: 30px;
+
+    }
+
+
+    .mobile .menu_close {
+        display: none;
+    }
+
+    header .mo_menu {
+        width: 100%;
+        height: 100vh;
+        background: rgba(13, 54, 99, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        display: none;
+        z-index: 1000;
+    }
+
+    header .mo_menu li {
+        font-size: 18px;
+        font-weight: bold;
         text-align: center;
         line-height: 1.5;
+        position: relative;
+        width: max-content;
+        margin-bottom: 20px;
 
+    }
+
+    header .mo_menu li a {
+        display: block;
+        padding: 10px 0;
     }
 
     /*line*/
-    header li .line {
-        width: 0%;
+    header .mo_menu li .line {
+        width: 0;
         height: 2px;
         background-color: #1560A8;
-        transition: 0.5s;
+        transition: width 0.4s ease;
         position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+        left: 0;
+        bottom: 5px;
+
     }
 
-    header li:hover {
+    header .mo_menu li:hover {
         color: #1560A8;
 
     }
 
-    header a {
-        display: block;
-        padding: 12px 20px;
-    }
+
 
     h1 img {
-        width: 100px;
+        width: 80px;
         filter: brightness(0) saturate(100%) invert(25%) sepia(80%) saturate(1500%) hue-rotate(180deg);
     }
 
@@ -119,7 +179,7 @@ body {
 
 
     #visual h2 {
-        font-size: 220px;
+        font-size: 180px;
         position: absolute;
         top: 50%;
         left: 50%;
@@ -1847,11 +1907,19 @@ body {
         backdrop-filter: blur(10px);
     }
 
-    header ul {
+    header .menu_btn {
+        display: none;
+    }
+
+    header .mo_menu {
+        display: none;
+    }
+
+    header .pc_menu {
         display: flex;
     }
 
-    header li {
+    header .pc_menu li {
         font-size: 16px;
         font-weight: bold;
         position: relative;
@@ -1861,7 +1929,7 @@ body {
     }
 
     /*line*/
-    header li .line {
+    header .pc_menu li .line {
         width: 0%;
         height: 2px;
         background-color: #1560A8;
@@ -1871,7 +1939,7 @@ body {
         transform: translateX(-50%);
     }
 
-    header li:hover {
+    header .pc_menu li:hover {
         color: #1560A8;
 
     }
@@ -3626,11 +3694,19 @@ body {
         backdrop-filter: blur(10px);
     }
 
-    header ul {
+    header .menu_btn {
+        display: none;
+    }
+
+    header .mo_menu {
+        display: none;
+    }
+
+    header .pc_menu {
         display: flex;
     }
 
-    header li {
+    header .pc_menu li {
         font-size: 20px;
         font-weight: bold;
         position: relative;
@@ -3640,7 +3716,7 @@ body {
     }
 
     /*line*/
-    header li .line {
+    header .pc_menu li .line {
         width: 0%;
         height: 2px;
         background-color: #1560A8;
@@ -3650,7 +3726,7 @@ body {
         transform: translateX(-50%);
     }
 
-    header li:hover {
+    header .pc_menu li:hover {
         color: #1560A8;
 
     }

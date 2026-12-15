@@ -5,6 +5,56 @@ $("header li").on("mouseenter", function () {
 $("header li").on("mouseleave", function () {
     $(this).find(".line").css({ width: "0" });
 });
+/*header 모바일 메뉴바 */
+// 메뉴 열기
+$(".menu_open").on("click", function (e) {
+    e.preventDefault();
+
+    $(".mo_menu").css("display", "flex").hide().fadeIn(400);
+    $(".menu_open").hide();
+    $(".menu_close").show();
+});
+
+// 메뉴 닫기
+$(".menu_close").on("click", function (e) {
+    e.preventDefault();
+
+    $(".mo_menu").fadeOut(400);
+    $(".menu_close").hide();
+    $(".menu_open").show();
+});
+
+
+//메뉴 이동
+// PC 메뉴 이동
+$(".pc_menu a").on("click", function (e) {
+    e.preventDefault();
+
+    let target = $(this).attr("href");
+
+    $("html, body").animate({
+        scrollTop: $(target).offset().top - 80
+    }, 800);
+});
+
+
+// 모바일 메뉴 이동
+$(".mo_menu a").on("click", function (e) {
+    e.preventDefault();
+
+    let target = $(this).attr("href");
+
+    $("html, body").animate({
+        scrollTop: $(target).offset().top - 80
+    }, 800);
+
+    // 모바일 메뉴 닫기
+    $(".mo_menu").fadeOut(400);
+    $(".menu_close").hide();
+    $(".menu_open").show();
+});
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 window.addEventListener("scroll", function () {
