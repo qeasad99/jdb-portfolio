@@ -124,7 +124,7 @@ body {
         line-height: 1.5;
         position: relative;
         width: max-content;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
 
     }
 
@@ -179,7 +179,7 @@ body {
 
 
     #visual h2 {
-        font-size: 140px;
+        font-size: 130px;
         position: absolute;
         top: 50%;
         left: 50%;
@@ -224,7 +224,7 @@ body {
         font-weight: bold;
         position: absolute;
         bottom: 10%;
-        left: 33%;
+        left: 25%;
 
 
     }
@@ -233,7 +233,7 @@ body {
         color: #fff;
         position: absolute;
         bottom: 8%;
-        left: 30%;
+        left: 23%;
     }
 
     #visual img {
@@ -242,7 +242,7 @@ body {
         display: block;
         position: absolute;
         bottom: 18%;
-        left: 23%;
+        left: 15%;
     }
 
     /*****************container #wrap01*****************/
@@ -1775,7 +1775,6 @@ body {
     }
 
     footer .scroll {
-
         width: 100%;
         overflow: hidden;
         background-color: #1560A8;
@@ -1826,7 +1825,7 @@ body {
 
     footer h3 {
 
-        font-size: 80px;
+        font-size: 60px;
         padding-top: 200px;
     }
 
@@ -1844,12 +1843,12 @@ body {
     }
 
     footer .txt p {
-        font-size: 22px;
+        font-size: 20px;
         color: #8B95A1;
     }
 
     footer .txt02 p:nth-of-type(1) {
-        font-size: 22px;
+        font-size: 20px;
         font-weight: bold;
         margin-bottom: 10px;
 
