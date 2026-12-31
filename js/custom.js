@@ -18,44 +18,75 @@ $(".menu_open").on("click", function (e) {
 
 /* 메뉴 이동 */
 
-// 기존 스크롤 애니메이션 중복 방지
+// // 기존 스크롤 애니메이션 중복 방지
+// let menuMoving = false;
+
+// function moveSection(target) {
+
+//     const section = document.querySelector(target);
+
+//     if (!section) return;
+
+//     // 진행 중인 스크롤 애니메이션 정리
+//     gsap.killTweensOf(window);
+//     $("html, body").stop();
+
+//     // ScrollTrigger 위치 갱신
+//     ScrollTrigger.refresh();
+
+//     menuMoving = true;
+
+//     // 해당 섹션으로 이동
+//     gsap.to(window, {
+//         duration: 1.2,
+//         scrollTo: {
+//             y: section,
+//             offsetY: 80,
+//             autoKill: true
+//         },
+//         ease: "power2.inOut",
+
+//         onComplete: () => {
+//             menuMoving = false;
+//             ScrollTrigger.update();
+//         },
+
+//         onInterrupt: () => {
+//             menuMoving = false;
+//         }
+//     });
+// }
+
 let menuMoving = false;
 
 function moveSection(target) {
-
     const section = document.querySelector(target);
 
     if (!section) return;
 
-    // 진행 중인 스크롤 애니메이션 정리
     gsap.killTweensOf(window);
     $("html, body").stop();
 
-    // ScrollTrigger 위치 갱신
-    ScrollTrigger.refresh();
-
     menuMoving = true;
 
-    // 해당 섹션으로 이동
     gsap.to(window, {
         duration: 1.2,
         scrollTo: {
-            y: section,
+            y: target,
             offsetY: 80,
-            autoKill: true
+            autoKill: false
         },
         ease: "power2.inOut",
-
         onComplete: () => {
             menuMoving = false;
             ScrollTrigger.update();
         },
-
         onInterrupt: () => {
             menuMoving = false;
         }
     });
 }
+
 
 
 // PC 메뉴 이동
@@ -71,26 +102,42 @@ $(".pc_menu a").on("click", function (e) {
 });
 
 
-// 모바일 메뉴 이동
-$(".mo_menu a").on("click", function (e) {
+// // 모바일 메뉴 이동
+// $(".mo_menu a").on("click", function (e) {
 
+//   e.preventDefault();
+
+//   if (menuMoving) return;
+
+//   const target = $(this).attr("href");
+
+//   $(".mo_menu").fadeOut(300);
+//   $(".menu_close").hide();
+//   $(".menu_open").show();
+
+//   moveSection(target);
+// });
+
+/* 모바일 메뉴 이동 */
+$(document).on("click", ".mo_menu a", function (e) {
     e.preventDefault();
-
-    if (menuMoving) return;
 
     const target = $(this).attr("href");
 
-    $(".mo_menu").fadeOut(300);
+    // 메뉴 먼저 닫기
+    $(".mo_menu").stop(true, true).fadeOut(300);
     $(".menu_close").hide();
     $(".menu_open").show();
 
+    // 스크롤 이동
+    menuMoving = false;
     moveSection(target);
 });
-// 모바일 메뉴 닫기
+/* 모바일 메뉴 닫기 */
 $(".menu_close").on("click", function (e) {
     e.preventDefault();
 
-    $(".mo_menu").fadeOut(300);
+    $(".mo_menu").stop(true, true).fadeOut(300);
     $(".menu_close").hide();
     $(".menu_open").show();
 });
@@ -949,3 +996,19 @@ footerTl
         stagger: 0.2,
         duration: 0.5
     });
+
+/*마우스*/
+$(document).on("mousemove", function (e) {
+    $(".cursor").css({
+        left: `${e.clientX}px`,
+        top: `${e.clientY}px`
+    });
+});
+
+$(".inner").on("mouseenter", function () {
+    $(".cursor").addClass("on");
+});
+
+$(".inner").on("mouseleave", function () {
+    $(".cursor").removeClass("on");
+});
