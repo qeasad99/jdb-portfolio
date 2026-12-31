@@ -45,6 +45,9 @@ body {
 }
 
 @media (max-width: 768px) {
+    .cursor {
+        display: none;
+    }
 
     /*****************header*****************/
     header {
@@ -970,7 +973,7 @@ body {
     }
 
     #container #con06 p:nth-of-type(1) {
-        font-size: 30px;
+        font-size: 26px;
         margin-top: 20px;
     }
 
@@ -979,7 +982,7 @@ body {
     }
 
     #container #con06 p {
-        font-size: 16px;
+        font-size: 14px;
         text-align: center;
         line-height: 1.8;
     }
@@ -2790,7 +2793,7 @@ body {
     }
 
     #container #con06 p:nth-of-type(1) {
-        font-size: 30px;
+        font-size: 28px;
         margin-top: 20px;
     }
 
